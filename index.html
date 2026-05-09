@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="assets/style.css">
+
+  <title>Password Generator</title>
+</head>
+
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">PassForge</div>
+      <div class="tagline">Secure Password Generator</div>
+    </header>
+
+    <div class="card">
+
+      <!-- Password Output -->
+      <div class="password-display">
+        <span class="lock-icon">🔒</span>
+        <input type="text" id="password-output" placeholder="· · · · · · · · · · · · · ·" readonly>
+        <button class="copy-btn" id="copy-btn" title="Copy password">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Strength -->
+      <div class="strength-section">
+        <div class="strength-label">
+          <span>Strength</span>
+          <span class="strength-text" id="strength-text">—</span>
+        </div>
+        <div class="strength-bar">
+          <div class="strength-segment" id="seg1"></div>
+          <div class="strength-segment" id="seg2"></div>
+          <div class="strength-segment" id="seg3"></div>
+          <div class="strength-segment" id="seg4"></div>
+        </div>
+      </div>
+
+      <div class="options">
+
+        <!-- Length Slider -->
+        <div class="length-control">
+          <div class="length-header">
+            <span>Password Length</span>
+            <span class="length-value" id="length-display">16</span>
+          </div>
+          <input type="range" id="length-slider" min="8" max="32" value="16">
+        </div>
+
+        <!-- Character Toggles -->
+        <div class="toggles">
+          <label class="toggle-item active" id="lbl-upper">
+            <input type="checkbox" id="use-upper" checked>
+            <span class="toggle-check">✓</span>
+            <span class="toggle-label">Uppercase</span>
+            <span class="toggle-sample">ABC</span>
+          </label>
+
+          <label class="toggle-item active" id="lbl-lower">
+            <input type="checkbox" id="use-lower" checked>
+            <span class="toggle-check">✓</span>
+            <span class="toggle-label">Lowercase</span>
+            <span class="toggle-sample">abc</span>
+          </label>
+
+          <label class="toggle-item active" id="lbl-numbers">
+            <input type="checkbox" id="use-numbers" checked>
+            <span class="toggle-check">✓</span>
+            <span class="toggle-label">Numbers</span>
+            <span class="toggle-sample">123</span>
+          </label>
+
+          <label class="toggle-item active" id="lbl-symbols">
+            <input type="checkbox" id="use-symbols" checked>
+            <span class="toggle-check">✓</span>
+            <span class="toggle-label">Symbols</span>
+            <span class="toggle-sample">!@#</span>
+          </label>
+        </div>
+
+      </div>
+
+      <!-- Generate Button -->
+      <button class="generate-btn" id="generate-btn">
+        <span>⚡ Generate Password</span>
+      </button>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast">✓ Copied to clipboard</div>
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>
